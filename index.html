@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2">
+          <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+          <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+          <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+        </svg>
+      </div>
+      <div class="nav-item active" data-nav="weather">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 15a4 4 0 0 0 4 4h9a5 5 0 1 0-4.9-6H7a4 4 0 0 0-4 4z"/>
+        </svg>
+        <span>Weather</span>
+      </div>
+      <div class="nav-item" data-nav="cities">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Cities</span>
+      </div>
+      <div class="nav-item" data-nav="map">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+          <line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>
+        </svg>
+        <span>Map</span>
+      </div>
+      <div class="nav-item" data-nav="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Settings</span>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+      <!-- SEARCH BAR -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search for cities" />
+        </div>
+        <div id="errorMsg" class="error-msg"></div>
+        <div id="loadingMsg" class="loading-msg" style="display:none;">⏳ Fetching weather…</div>
+      </div>
+
+      <div class="content-row">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+
+          <!-- HERO -->
+          <div class="hero">
+            <div class="hero-left">
+              <h1 id="cityName">Madrid</h1>
+              <p id="rainChance">Chance of rain: 0%</p>
+              <div id="tempDisplay" class="temp-display">31°</div>
+            </div>
+            <div id="mainIcon" class="main-icon">☀️</div>
+          </div>
+
+          <!-- TODAY'S FORECAST -->
+          <div class="card">
+            <p class="card-title">Today's Forecast</p>
+            <div class="hourly-grid" id="hourlyGrid"></div>
+          </div>
+
+          <!-- AIR CONDITIONS -->
+          <div class="card">
+            <div class="card-header">
+              <p class="card-title">Air Conditions</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+            <div class="air-grid">
+              <div class="air-item">
+                <div class="air-label"><span>🌡️</span> Real Feel</div>
+                <div class="air-value" id="realFeel">30°</div>
+              </div>
+              <div class="air-item">
+                <div class="air-label"><span>💨</span> Wind</div>
+                <div class="air-value" id="windSpeed">0.2 km/h</div>
+              </div>
+              <div class="air-item">
+                <div class="air-label"><span>💧</span> Chance of rain</div>
+                <div class="air-value" id="rainPct">0%</div>
+              </div>
+              <div class="air-item">
+                <div class="air-label"><span>☀️</span> UV Index</div>
+                <div class="air-value" id="uvIndex">3</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 7-DAY FORECAST SIDEBAR -->
+        <div class="forecast-sidebar">
+          <p class="card-title">7-Day Forecast</p>
+          <div id="forecastList"></div>
+          <div class="demo-badge" id="demoBadge">
+            🔑 Demo mode — replace API_KEY in script.js to enable live data
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
